@@ -46,9 +46,9 @@ function base(){
  x.fillStyle='#f59e0b';for(let i=0;i<4;i++)x.fillRect(900+i*10,852,6,40);x.fillStyle='#fff';x.fillRect(896,846,44,6);
  x.fillStyle='#111';x.beginPath();x.roundRect(1060,170,22,52,5);x.fill();x.fillStyle='#ef4444';x.beginPath();x.arc(1071,182,6,0,7);x.fill();x.fillStyle='#22c55e';x.beginPath();x.arc(1071,208,6,0,7);x.fill();
  // flyover deck
- x.shadowColor='#000a';x.shadowBlur=30;x.shadowOffsetX=18;road([[1182,120],[1182,1050]],46,'#9aa1a8');x.shadowColor='transparent';x.shadowOffsetX=0;
- x.strokeStyle='#fde047';x.lineWidth=2;x.setLineDash([18,16]);x.beginPath();x.moveTo(1182,120);x.lineTo(1182,1050);x.stroke();x.setLineDash([]);
- for(let y=160;y<1050;y+=60){x.fillStyle='#55595e';x.fillRect(1176,y,12,8)}
+ x.shadowColor='#000a';x.shadowBlur=30;x.shadowOffsetX=18;road([[1182,120],[1182,1110]],46,'#9aa1a8');x.shadowColor='transparent';x.shadowOffsetX=0;
+ x.strokeStyle='#fde047';x.lineWidth=2;x.setLineDash([18,16]);x.beginPath();x.moveTo(1182,120);x.lineTo(1182,1110);x.stroke();x.setLineDash([]);
+ for(let y=160;y<1110;y+=60){x.fillStyle='#55595e';x.fillRect(1176,y,12,8)}
  // bridge
  x.fillStyle='#0009';x.fillRect(572,912,96,26);x.fillStyle='#e5e7eb';x.beginPath();x.roundRect(560,886,96,38,6);x.fill();x.strokeStyle='#f8fafc';x.lineWidth=3;x.stroke();for(let i=0;i<4;i++){x.fillStyle='#9ca3af';x.fillRect(566+i*26,886,6,38)}x.strokeStyle='#fbbf24';x.lineWidth=2;x.beginPath();x.arc(608,960,22,Math.PI,0);x.stroke();
  for(let i=0;i<9;i++){x.fillStyle='#334155';x.fillRect(1262,280+i*60,40,46);x.fillStyle='#93c5fd55';x.fillRect(1262,282+i*60,6,42)}
@@ -57,7 +57,7 @@ function base(){
  // labels
  const lab=(t,px,py,s=24,c='#fff')=>{x.font=`700 ${s}px system-ui`;x.lineWidth=6;x.strokeStyle='#000c';x.strokeText(t,px,py);x.fillStyle=c;x.fillText(t,px,py)};
  lab('Thiruvananthapuram Intl Airport (TRV)',520,380,26);lab('Domestic Terminal',440,690,20,'#cbd5e1');
- lab('CHAKKA',1260,200,30,'#fde047');lab('NH 66 FLYOVER',1250,470,24,'#e5e7eb');lab('EANCHAKKAL JN · signal',1296,940,22,'#fde047');lab('Flyover lands past Eanchakkal',1250,1040,22,'#fde047');lab('Showrooms (side view)',1310,640,18,'#e5e7eb');lab('Airport flyover',760,840,16,'#e5e7eb');lab('TOLL',895,840,16,'#f59e0b');lab('Exit ramp ↓',1040,600,16,'#e5e7eb');lab('Chakka signal',940,165,16,'#fde047');lab('~2 km under flyover',1260,780,16,'#e5e7eb');
+ lab('CHAKKA',1260,200,30,'#fde047');lab('NH 66 FLYOVER',1250,470,24,'#e5e7eb');lab('EANCHAKKAL JN · signal',1296,940,22,'#fde047');lab('Flyover continues over Eanchakkal ↓ ends at next junction',1250,1050,20,'#fde047');lab('Showrooms (side view)',1310,640,18,'#e5e7eb');lab('Airport flyover',760,840,16,'#e5e7eb');lab('TOLL',895,840,16,'#f59e0b');lab('Exit ramp ↓',1040,600,16,'#e5e7eb');lab('Chakka signal',940,165,16,'#fde047');lab('~2 km under flyover',1260,780,16,'#e5e7eb');
  lab('VALLAKADAVU',700,950,26,'#fde047');lab('High bridge · cargo clearance',380,870,16,'#fbbf24');lab('EV STATION',380,1030,22,'#4ade80');lab('By-road ↓ beside bridge',380,960,16,'#e5e7eb');lab('Parvathy Puthanar',612,300,18,'#7dd3fc');
  lab('ARABIAN SEA',30,540,22,'#7dd3fc');
 }
