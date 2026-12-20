@@ -79,6 +79,19 @@ function frame(t){ // t seconds
  x.fillStyle='#000b';x.beginPath();x.roundRect(40,40,560,70,16);x.fill();x.fillStyle='#fff';x.font='800 30px system-ui';x.fillText(STEPS[s][1],64,86);
  x.fillStyle='#ffffff88';x.font='500 16px system-ui';x.fillText('Schematic top view · not to scale',1700,1066);
 }
+
+// clips connected to route sections: [start,end,file,label,anchor]
+const CL=[[0,.2,'clips/c0.mp4','Airport exit',[860,760]],[.38,.68,'clips/c3.mp4','Under NH66 flyover',[1225,640]],[.68,.95,'clips/c2.mp4','Vallakadavu road',[760,905]],[.95,1.01,'clips/c1.mp4','EV station',[505,1010]]];
+const VID=CL.map(c=>{const v=document.createElement('video');v.src=c[2];v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';return v});
+window.seekClips=async t=>{const e=prog(t);await Promise.all(CL.map((c,i)=>{if(e<c[0]||e>=c[1])return;const v=VID[i];const lt=((e-c[0])/(c[1]-c[0]))*Math.min(14.9,v.duration||15);return new Promise(r=>{v.onseeked=r;v.currentTime=lt})}))};
+function prog(t){const f=Math.min(1,Math.max(0,(t-1)/(DUR-3)));return f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2}
+function clipLayer(t){const e=prog(t);CL.forEach((c,i)=>{if(e<c[0]||e>=c[1])return;const v=VID[i];if(!window.__capture&&v.paused)v.play().catch(()=>{});
+ const k=Math.min(1,(e-c[0])/.03,(c[1]-e)/.03+ (c[1]>1?1:0));const w=640,h=360,bx=c[4][0]<1000?c[4][0]+160:c[4][0]-w-260,by=Math.min(H-h-60,Math.max(170,c[4][1]-h/2));
+ x.globalAlpha=Math.max(0,Math.min(1,k));x.strokeStyle='#22d3ee';x.lineWidth=4;x.setLineDash([10,8]);x.beginPath();x.moveTo(...c[4]);x.lineTo(bx+(bx>c[4][0]?0:w),by+h/2);x.stroke();x.setLineDash([]);
+ x.fillStyle='#22d3ee';x.beginPath();x.arc(...c[4],10,0,7);x.fill();
+ x.fillStyle='#000c';x.beginPath();x.roundRect(bx-8,by-48,w+16,h+56,14);x.fill();x.strokeStyle='#22d3ee';x.lineWidth=3;x.stroke();
+ if(v.readyState>=2)x.drawImage(v,bx,by,w,h);x.fillStyle='#fff';x.font='800 24px system-ui';x.fillText(c[3],bx+6,by-16);x.globalAlpha=1})}
+const _f=frame;frame=t=>{_f(t);clipLayer(t)};
 window.renderAt=frame;window.DUR=DUR;
 if(!window.__capture){const t0=performance.now();(function loop(){frame(((performance.now()-t0)/1000)%(DUR+2));requestAnimationFrame(loop)})()}
 </script></body></html>
