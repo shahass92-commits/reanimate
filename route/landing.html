@@ -28,10 +28,10 @@ h1{font-size:clamp(34px,5vw,76px);line-height:1.02;font-weight:700;letter-spacin
 <section class="hero"><div class="eyebrow" id="eb">Step 1 of 4</div><h1 id="t">Airport exit road</h1><p id="d">Leaving Thiruvananthapuram International Airport toward NH66.</p></section>
 <nav class="steps" id="s"></nav>
 <script>
-const S=[["Airport exit","Airport exit road","Leaving Thiruvananthapuram International Airport toward NH66."],
-["Chakka · flyover","Under the NH66 flyover","Ramp down to Chakka past the showrooms, then south under the flyover."],
-["Vallakadavu","Eanchakkal signal · right turn","Stop at the Eanchakkal junction signal, indicator on, then turn right under the flyover to Vallakadavu over the high bridge."],
-["EV station","Left to the EV station","Right after the bridge, take the by-road down on the left to the charging station."]];
+const S=[["Airport exit","Airport exit road","From the terminal, straight then right onto the airport flyover ramp, through the toll."],
+["Chakka · flyover","Under the NH66 flyover","Exit ramp down to the Chakka signal, turn right under the NH66 flyover and run about 2 km past the showrooms."],
+["Vallakadavu","Eanchakkal signal · right turn","Stop at the Eanchakkal signal, indicator on, then turn to Vallakadavu over the new high bridge."],
+["EV station","Left to the EV station","Right after the bridge, take the side road on the left to the EV station entry."]];
 const v=document.getElementById('v'),box=document.getElementById('s');
 box.innerHTML=S.map((x,i)=>`<div class="step"><i></i><span>0${i+1}</span>${x[0]}</div>`).join('');
 let cur=-1;v.ontimeupdate=()=>{const seg=v.duration/4||22,i=Math.min(3,Math.floor(v.currentTime/seg));
